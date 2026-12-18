@@ -14,7 +14,6 @@ import {
   Compass,
   Crown,
   Heart,
-  MapPin,
   Sparkles,
   Utensils,
   X,
@@ -222,91 +221,6 @@ const CharacterV1 = ({
   )
 }
 
-type IconCharacterProps = {
-  icon: React.ComponentType<{ className?: string }>
-  index: number
-  centerIndex: number
-  scrollYProgress: any
-}
-
-const CharacterV2 = ({
-  icon: Icon,
-  index,
-  centerIndex,
-  scrollYProgress,
-}: IconCharacterProps) => {
-  const distanceFromCenter = index - centerIndex
-
-  const x = useTransform(
-    scrollYProgress,
-    [0, 0.5],
-    [distanceFromCenter * 55, 0]
-  )
-  const scale = useTransform(scrollYProgress, [0, 0.5], [0.75, 1])
-
-  const y = useTransform(
-    scrollYProgress,
-    [0, 0.5],
-    [Math.abs(distanceFromCenter) * 35, 0]
-  )
-
-  return (
-    <motion.div
-      className="inline-flex items-center justify-center w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-white border border-neutral-200 shadow-md p-3 mx-1 text-minimal-black hover:border-minimal-black transition-colors duration-300"
-      style={{
-        x,
-        scale,
-        y,
-        transformOrigin: "center",
-      }}
-    >
-      <Icon className="w-6 h-6" />
-    </motion.div>
-  )
-}
-
-const CharacterV3 = ({
-  icon: Icon,
-  index,
-  centerIndex,
-  scrollYProgress,
-}: IconCharacterProps) => {
-  const distanceFromCenter = index - centerIndex
-
-  const x = useTransform(
-    scrollYProgress,
-    [0, 0.5],
-    [distanceFromCenter * 80, 0]
-  )
-  const rotate = useTransform(
-    scrollYProgress,
-    [0, 0.5],
-    [distanceFromCenter * 45, 0]
-  )
-
-  const y = useTransform(
-    scrollYProgress,
-    [0, 0.5],
-    [-Math.abs(distanceFromCenter) * 20, 0]
-  )
-  const scale = useTransform(scrollYProgress, [0, 0.5], [0.75, 1])
-
-  return (
-    <motion.div
-      className="inline-flex items-center justify-center w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-white border border-neutral-200 shadow-md p-3 mx-1 text-minimal-black hover:border-minimal-black transition-colors duration-300"
-      style={{
-        x,
-        rotate,
-        y,
-        scale,
-        transformOrigin: "center",
-      }}
-    >
-      <Icon className="w-6 h-6" />
-    </motion.div>
-  )
-}
-
 function TypewriterText({
   words,
   typingSpeed = 95,
@@ -367,11 +281,7 @@ function TypewriterText({
   )
 }
 
-function ServicesSection({
-  setSelectedService
-}: {
-  setSelectedService: (title: string) => void
-}) {
+function ServicesSection() {
   const containerRef = useRef<HTMLDivElement>(null)
   const mobileScrollRef = useRef<HTMLDivElement>(null)
   const [activeServiceIndex, setActiveServiceIndex] = useState(0)
@@ -517,7 +427,6 @@ function ServicesSection({
 
                   <button
                     onClick={() => {
-                      setSelectedService(service.title)
                       const portal = document.getElementById('book')
                       if (portal) {
                         portal.scrollIntoView({ behavior: 'smooth' })
@@ -525,7 +434,7 @@ function ServicesSection({
                     }}
                     className="inline-flex items-center gap-2 bg-minimal-black text-white font-outfit text-xs font-bold tracking-widest uppercase px-6 py-3.5 hover:bg-neutral-800 transition-colors duration-300 cursor-pointer"
                   >
-                    CONFIGURE IN PORTAL
+                    BOOK CONSULTATION
                     <ArrowRight className="w-4 h-4 text-white" />
                   </button>
                 </div>
@@ -606,7 +515,6 @@ function ServicesSection({
 
               <button
                 onClick={() => {
-                  setSelectedService(service.title)
                   const portal = document.getElementById('book')
                   if (portal) {
                     portal.scrollIntoView({ behavior: 'smooth' })
@@ -614,7 +522,7 @@ function ServicesSection({
                 }}
                 className="w-full inline-flex items-center justify-center gap-2 bg-minimal-black text-white font-outfit text-xs font-bold tracking-widest uppercase py-3 cursor-pointer"
               >
-                CONFIGURE IN PORTAL
+                BOOK CONSULTATION
                 <ArrowRight className="w-3.5 h-3.5 text-white" />
               </button>
             </div>
@@ -648,9 +556,6 @@ function ServicesSection({
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [scrollY, setScrollY] = useState(0)
-  const [selectedService, setSelectedService] = useState<string>('Entire Wedding Planning')
-  const [selectedLocation, setSelectedLocation] = useState<string>('Luxury Estate')
-  const [guestCount, setGuestCount] = useState<number>(250)
   const [formSubmitted, setFormSubmitted] = useState<boolean>(false)
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false)
   const [activeVideoModal, setActiveVideoModal] = useState<string | null>(null)
@@ -730,40 +635,17 @@ export default function App() {
   const y3 = useTransform(smoothGalleryProgress, [0, 1], [0, windowHeight * 1.25])
   const y4 = useTransform(smoothGalleryProgress, [0, 1], [0, windowHeight * 3])
 
-  // Refs for character reveal scrolling triggers (Skiper31)
+  // Ref for character reveal scrolling trigger (Skiper31)
   const targetRef = useRef<HTMLDivElement | null>(null)
-  const targetRef2 = useRef<HTMLDivElement | null>(null)
-  const targetRef3 = useRef<HTMLDivElement | null>(null)
 
   const { scrollYProgress: revealScrollYProgress } = useScroll({
     target: targetRef,
-    offset: ["start end", "end start"]
-  })
-  const { scrollYProgress: revealScrollYProgress2 } = useScroll({
-    target: targetRef2,
-    offset: ["start end", "end start"]
-  })
-  const { scrollYProgress: revealScrollYProgress3 } = useScroll({
-    target: targetRef3,
     offset: ["start end", "end start"]
   })
 
   const revealText = "NAVRASSAA EXPERIENCE"
   const characters = revealText.split("")
   const centerIndex = Math.floor(characters.length / 2)
-
-  const eventIcons = [
-    Briefcase,
-    Heart,
-    Sparkles,
-    Crown,
-    Utensils,
-    Compass,
-    Award,
-    MapPin,
-    Clock
-  ]
-  const iconCenterIndex = Math.floor(eventIcons.length / 2)
 
   // Handle booking form submission
   const handleBookingSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -777,11 +659,6 @@ export default function App() {
 
     // TODO: Get your free access key from https://web3forms.com/ and paste it below
     formData.append("access_key", "ee632b59-f027-4701-8f38-8c529980fc16");
-
-    // Append the custom state values that aren't native inputs
-    formData.append("Event Stream", selectedService);
-    formData.append("Preferred Setting", selectedLocation);
-    formData.append("Guest Capacity", guestCount.toString() + " guests");
 
     try {
       const response = await fetch("https://api.web3forms.com/submit", {
@@ -821,14 +698,14 @@ export default function App() {
 
       {/* Header / Navbar - Merged directly over Hero Video */}
       <header className="absolute top-0 left-0 right-0 z-40 bg-gradient-to-b from-black/80 via-black/40 to-transparent text-white transition-all duration-300">
-        <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 py-5 flex items-center justify-between">
+        <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-16 py-3 sm:py-4 flex items-center justify-between">
 
           {/* Logo image */}
-          <a href="#" className="flex items-center gap-3 group py-1">
+          <a href="#" className="flex items-center gap-3 group py-1 shrink-0">
             <img
               src={logoImg}
               alt="Navrassaa Events Logo"
-              className="h-10 sm:h-12 w-auto object-contain transition-transform duration-300 group-hover:scale-105 filter drop-shadow-[0_2px_12px_rgba(255,255,255,0.45)]"
+              className="h-16 sm:h-20 lg:h-24 w-auto object-contain transition-transform duration-300 group-hover:scale-105 filter drop-shadow-[0_2px_12px_rgba(255,255,255,0.45)]"
             />
           </a>
 
@@ -874,9 +751,9 @@ export default function App() {
         className={`fixed inset-0 z-50 bg-white/98 backdrop-blur-md flex flex-col justify-between transition-all duration-500 ${menuOpen ? 'opacity-100 visible' : 'opacity-0 invisible'
           }`}
       >
-        <div className="px-6 py-5 flex items-center justify-between border-b border-neutral-100">
+        <div className="px-6 py-4 flex items-center justify-between border-b border-neutral-100">
           <a href="#" onClick={() => setMenuOpen(false)} className="flex items-center gap-2">
-            <img src={logoImg} alt="Navrassaa Events Logo" className="h-9 w-auto object-contain" />
+            <img src={logoImg} alt="Navrassaa Events Logo" className="h-14 w-auto object-contain" />
           </a>
           <button
             onClick={() => setMenuOpen(false)}
@@ -1080,15 +957,9 @@ export default function App() {
             <div className="relative bg-white border border-neutral-200 rounded-none p-8 max-w-sm w-full z-10 shadow-lg hover:-translate-y-1 transition-transform duration-500">
               <Award className="w-10 h-10 text-minimal-black mb-6" />
               <h4 className="font-outfit text-lg font-bold mb-3 tracking-wide text-minimal-black">STRUCTURAL DESIGN</h4>
-              <p className="text-xs text-neutral-500 leading-relaxed mb-6">
+              <p className="text-xs text-neutral-500 leading-relaxed">
                 We believe visual restraint projects higher quality than ornament. Our setups focus on symmetry, lighting path coordinates, and spatial order.
               </p>
-
-              <div className="flex items-center gap-3 pt-4 border-t border-neutral-100 text-[9px] text-neutral-400 tracking-widest uppercase font-bold">
-                <span>ESTABLISHED 2018</span>
-                <span>&bull;</span>
-                <span>TOKYO - PARIS</span>
-              </div>
             </div>
           </div>
 
@@ -1123,7 +994,7 @@ export default function App() {
       </section>
 
       {/* Services Grid Section - Pinned horizontal storytelling section */}
-      <ServicesSection setSelectedService={setSelectedService} />
+      <ServicesSection />
 
       {/* Skiper30 - Showcase vertical multi-column parallax photo gallery */}
       <section id="works" className="relative py-24 sm:py-32 bg-white border-t border-b border-neutral-100 overflow-hidden z-10">
@@ -1166,7 +1037,7 @@ export default function App() {
         {/* Character reveal splitting target 1 */}
         <div
           ref={targetRef}
-          className="relative box-border flex h-[60vh] items-center justify-center gap-[2vw] overflow-hidden p-[2vw] border-b border-neutral-200/60"
+          className="relative box-border flex h-[60vh] items-center justify-center gap-[2vw] overflow-hidden p-[2vw]"
         >
           <div
             className="font-outfit w-full max-w-4xl text-center text-4xl sm:text-6xl lg:text-7xl font-bold uppercase tracking-tighter text-minimal-black"
@@ -1179,52 +1050,6 @@ export default function App() {
                 index={index}
                 centerIndex={centerIndex}
                 scrollYProgress={revealScrollYProgress}
-              />
-            ))}
-          </div>
-        </div>
-
-        {/* Character reveal splitting target 2 - circular icons layout */}
-        <div
-          ref={targetRef2}
-          className="relative box-border flex h-[50vh] flex-col items-center justify-center gap-6 overflow-hidden p-[2vw]"
-        >
-          <p className="font-outfit flex items-center justify-center gap-3 text-xs sm:text-sm font-bold tracking-[0.25em] text-neutral-400 uppercase">
-            <span>&bull;</span>
-            <span>INTEGRATED WORKFLOW</span>
-            <span>&bull;</span>
-          </p>
-          <div className="w-full max-w-4xl text-center">
-            {eventIcons.map((icon, index) => (
-              <CharacterV2
-                key={index}
-                icon={icon}
-                index={index}
-                centerIndex={iconCenterIndex}
-                scrollYProgress={revealScrollYProgress2}
-              />
-            ))}
-          </div>
-        </div>
-
-        {/* Character reveal splitting target 3 - rotating circular icons layout */}
-        <div
-          ref={targetRef3}
-          className="relative box-border flex h-[50vh] flex-col items-center justify-center gap-6 overflow-hidden p-[2vw]"
-        >
-          <p className="font-outfit flex items-center justify-center gap-3 text-xs sm:text-sm font-bold tracking-[0.25em] text-neutral-400 uppercase">
-            <span>&bull;</span>
-            <span>OPULENT STANDARDS</span>
-            <span>&bull;</span>
-          </p>
-          <div className="w-full max-w-4xl text-center" style={{ perspective: "500px" }}>
-            {eventIcons.map((icon, index) => (
-              <CharacterV3
-                key={index}
-                icon={icon}
-                index={index}
-                centerIndex={iconCenterIndex}
-                scrollYProgress={revealScrollYProgress3}
               />
             ))}
           </div>
@@ -1297,19 +1122,19 @@ export default function App() {
       </section>
 
 
-      {/* Booking Form Design Portal */}
+      {/* Booking Form */}
       <section id="book" className="relative py-24 sm:py-32 bg-white z-10">
         <div className="max-w-4xl mx-auto px-6 sm:px-10">
 
           <div className="text-center max-w-2xl mx-auto mb-16">
             <span className="text-xs font-semibold tracking-[0.25em] text-neutral-400 uppercase mb-3 block">
-              DESIGN PORTAL
+              BOOK CONSULTATION
             </span>
             <h2 className="font-outfit text-3xl sm:text-4xl font-extrabold tracking-tight text-minimal-black mb-4">
-              Configure parameters.
+              Schedule a call.
             </h2>
             <p className="text-neutral-500 text-xs sm:text-sm leading-relaxed">
-              Define the scale, preferred locations, and vision criteria for your event. Our production architects will assemble a mood board and floor coordinate plan.
+              Share your contact details and our team will reach out to discuss your event vision, scale, and requirements directly over a call.
             </p>
           </div>
 
@@ -1317,83 +1142,6 @@ export default function App() {
           <div className="border border-neutral-200 bg-white p-8 sm:p-12 shadow-sm">
 
             <form onSubmit={handleBookingSubmit} className="space-y-8">
-
-              {/* Event selection button grid */}
-              <div>
-                <label className="block text-[10px] font-bold tracking-widest text-neutral-400 uppercase mb-4">
-                  EVENT STREAM
-                </label>
-                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5">
-                  {services.map((serv) => (
-                    <button
-                      key={serv.title}
-                      type="button"
-                      onClick={() => setSelectedService(serv.title)}
-                      className={`px-4 py-2.5 border text-[11px] font-bold tracking-wider text-center transition-all duration-300 ${selectedService === serv.title
-                        ? 'border-minimal-black bg-minimal-black text-white'
-                        : 'border-neutral-200 bg-white text-neutral-500 hover:border-neutral-400 hover:text-minimal-black'
-                        }`}
-                    >
-                      {serv.title}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              {/* Settings parameters */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-
-                {/* Location buttons */}
-                <div>
-                  <label className="block text-[10px] font-bold tracking-widest text-neutral-400 uppercase mb-3">
-                    PREFERRED SETTING
-                  </label>
-                  <div className="grid grid-cols-2 gap-2">
-                    {['Luxury Estate', 'Historic Palace', 'Metropolitan Loft', 'Tropical Shore'].map((loc) => (
-                      <button
-                        key={loc}
-                        type="button"
-                        onClick={() => setSelectedLocation(loc)}
-                        className={`px-4 py-2.5 border text-[10px] font-bold tracking-wider text-center transition-all duration-300 ${selectedLocation === loc
-                          ? 'border-minimal-black bg-minimal-black text-white'
-                          : 'border-neutral-200 bg-white text-neutral-500 hover:border-neutral-400 hover:text-minimal-black'
-                          }`}
-                      >
-                        {loc}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Slider */}
-                <div>
-                  <div className="flex justify-between items-center mb-3">
-                    <label className="text-[10px] font-bold tracking-widest text-neutral-400 uppercase">
-                      GUEST CAPACITY
-                    </label>
-                    <span className="font-outfit text-xs font-bold text-minimal-black">
-                      {guestCount} guests
-                    </span>
-                  </div>
-                  <div className="relative pt-3">
-                    <input
-                      type="range"
-                      min={50}
-                      max={1500}
-                      step={50}
-                      value={guestCount}
-                      onChange={(e) => setGuestCount(Number(e.target.value))}
-                      className="w-full h-1 bg-neutral-200 rounded-lg appearance-none cursor-pointer accent-minimal-black focus:outline-none"
-                    />
-                    <div className="flex justify-between text-[9px] text-neutral-400 uppercase font-bold mt-2">
-                      <span>50</span>
-                      <span>Mid (500)</span>
-                      <span>Imperial (1500)</span>
-                    </div>
-                  </div>
-                </div>
-
-              </div>
 
               {/* Text Fields */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
@@ -1440,19 +1188,6 @@ export default function App() {
                 </div>
               </div>
 
-              {/* Vision Notes */}
-              <div>
-                <label className="block text-[10px] font-bold tracking-widest text-neutral-400 uppercase mb-2">
-                  Vision Blueprint / Special Aesthetic Requests
-                </label>
-                <textarea
-                  name="vision_notes"
-                  rows={3}
-                  placeholder="E.g., high-contrast layout, white lighting coordinates, symmetrical setups..."
-                  className="w-full py-2 bg-transparent text-minimal-black text-sm border-b border-neutral-200 focus:border-minimal-black focus:outline-none transition-colors duration-300 resize-none"
-                />
-              </div>
-
               {/* Submit Button */}
               <div className="flex flex-col items-center pt-4">
                 <button
@@ -1460,13 +1195,13 @@ export default function App() {
                   disabled={isSubmitting}
                   className={`w-full sm:w-auto px-10 py-4 font-outfit text-xs font-black tracking-widest uppercase transition-all duration-300 flex items-center justify-center gap-2 ${isSubmitting ? 'bg-neutral-400 text-neutral-200 cursor-not-allowed' : 'bg-minimal-black text-white hover:bg-neutral-800 cursor-pointer'}`}
                 >
-                  {isSubmitting ? 'INITIALIZING...' : 'INITIALIZE PRODUCTION'}
+                  {isSubmitting ? 'REQUESTING...' : 'REQUEST A CALL'}
                   <Sparkles className={`w-4 h-4 text-white ${isSubmitting ? 'animate-pulse' : 'animate-spin'}`} style={{ animationDuration: '6s' }} />
                 </button>
 
                 {formSubmitted && (
                   <div className="mt-4 text-xs tracking-widest text-minimal-black font-bold animate-pulse text-center">
-                    PRODUCTION ENGINE RUNNING. WE WILL REACH OUT VIA NAVRASSAAEVENTS@GMAIL.COM OR CALL +91 9368158321.
+                    CONSULTATION REQUEST RECEIVED. WE WILL REACH OUT VIA NAVRASSAAEVENTS@GMAIL.COM OR CALL +91 9368158321.
                   </div>
                 )}
               </div>
@@ -1532,13 +1267,13 @@ export default function App() {
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent opacity-100 md:opacity-80 group-hover:opacity-100 transition-opacity duration-700" />
 
-            {/* Always visible on mobile, reveals on desktop hover */}
+            {/* Always visible designation and name; only description expands on desktop hover */}
             <div className="absolute bottom-0 left-0 w-full p-6 sm:p-8 lg:p-12 flex flex-col justify-end h-full pointer-events-none">
-              <div className="transform md:translate-y-8 md:group-hover:translate-y-0 transition-transform duration-700 ease-out">
-                <span className="text-[10px] font-bold tracking-[0.25em] text-amber-500 uppercase mb-2 block md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-500 delay-100">
+              <div>
+                <span className="text-xs font-bold tracking-[0.25em] text-orange-400 uppercase mb-2 block drop-shadow-sm">
                   Chief Executive Officer
                 </span>
-                <h3 className="font-outfit text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight mb-2 sm:mb-4 whitespace-nowrap">
+                <h3 className="font-outfit text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight mb-2 sm:mb-3 whitespace-nowrap">
                   Ms. Manya Gaur
                 </h3>
                 {/* Description scales in */}
@@ -1563,11 +1298,11 @@ export default function App() {
             <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent opacity-100 md:opacity-80 group-hover:opacity-100 transition-opacity duration-700" />
 
             <div className="absolute bottom-0 left-0 w-full p-6 sm:p-8 lg:p-12 flex flex-col justify-end h-full pointer-events-none">
-              <div className="transform md:translate-y-8 md:group-hover:translate-y-0 transition-transform duration-700 ease-out">
-                <span className="text-[10px] font-bold tracking-[0.25em] text-amber-500 uppercase mb-2 block md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-500 delay-100">
+              <div>
+                <span className="text-xs font-bold tracking-[0.25em] text-orange-400 uppercase mb-2 block drop-shadow-sm">
                   Managing Director
                 </span>
-                <h3 className="font-outfit text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight mb-2 sm:mb-4 whitespace-nowrap">
+                <h3 className="font-outfit text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight mb-2 sm:mb-3 whitespace-nowrap">
                   Mrs. Renu Gaur
                 </h3>
                 <div className="grid grid-rows-[1fr] md:grid-rows-[0fr] md:group-hover:grid-rows-[1fr] transition-all duration-700 ease-in-out">
@@ -1591,11 +1326,11 @@ export default function App() {
             <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent opacity-100 md:opacity-80 group-hover:opacity-100 transition-opacity duration-700" />
 
             <div className="absolute bottom-0 left-0 w-full p-6 sm:p-8 lg:p-12 flex flex-col justify-end h-full pointer-events-none">
-              <div className="transform md:translate-y-8 md:group-hover:translate-y-0 transition-transform duration-700 ease-out">
-                <span className="text-[10px] font-bold tracking-[0.25em] text-amber-500 uppercase mb-2 block md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-500 delay-100">
+              <div>
+                <span className="text-xs font-bold tracking-[0.25em] text-orange-400 uppercase mb-2 block drop-shadow-sm">
                   Executive Director
                 </span>
-                <h3 className="font-outfit text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight mb-2 sm:mb-4 whitespace-nowrap">
+                <h3 className="font-outfit text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight mb-2 sm:mb-3 whitespace-nowrap">
                   Mr. Hemant Gaur
                 </h3>
                 <div className="grid grid-rows-[1fr] md:grid-rows-[0fr] md:group-hover:grid-rows-[1fr] transition-all duration-700 ease-in-out">
@@ -1629,7 +1364,7 @@ export default function App() {
                 BESPOKE EXPERIENCE DESIGN
               </span>
               <p className="text-xs text-neutral-500 leading-relaxed max-w-sm">
-                Architectural layouts, visual stage blueprints, destination coordination, and clean gather operations. Curating space systems since 2018.
+                Architectural layouts, visual stage blueprints, destination coordination, and clean gather operations. Curating space systems.
               </p>
             </div>
 
@@ -1642,7 +1377,7 @@ export default function App() {
                 <li><a href="#about" className="hover:text-minimal-black transition-colors">THE VISION</a></li>
                 <li><a href="#services" className="hover:text-minimal-black transition-colors">SERVICES PORTFOLIO</a></li>
                 <li><a href="#works" className="hover:text-minimal-black transition-colors">ARCHIVE BLUEPRINT</a></li>
-                <li><a href="#book" className="hover:text-minimal-black transition-colors">DESIGN PORTAL</a></li>
+                <li><a href="#book" className="hover:text-minimal-black transition-colors">BOOK CONSULTATION</a></li>
               </ul>
             </div>
 
@@ -1667,27 +1402,24 @@ export default function App() {
               >
                 +91 9368158321
               </a>
-            </div>
-
-          </div>
-
-          {/* Socials / Copyright */}
-          <div className="pt-10 flex flex-col sm:flex-row items-center justify-between gap-6">
-
-            <div className="text-[9px] tracking-widest text-neutral-400 uppercase text-center sm:text-left font-bold">
-              <span>&copy; {new Date().getFullYear()} NAVRASSAA. ALL RIGHTS RESERVED. &bull; MINIMALIST PROFESSIONAL GATHERINGS.</span>
-            </div>
-
-            <div className="flex flex-wrap justify-center items-center gap-4 sm:gap-6 text-neutral-400 font-bold">
               <a
                 href="https://www.instagram.com/navrassaaevents?igsi=a29tZW5obThjYTBj&utm_source=qr"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-minimal-black transition-colors text-[10px] tracking-widest uppercase flex items-center gap-1"
+                className="inline-flex items-center gap-1.5 text-xs text-neutral-600 hover:text-minimal-black transition-colors font-semibold mt-2"
               >
-                <InstagramIcon className="w-3.5 h-3.5" />
-                INSTAGRAM
+                <InstagramIcon className="w-3.5 h-3.5 text-minimal-black" />
+                <span>@navrassaaevents</span>
               </a>
+            </div>
+
+          </div>
+
+          {/* Copyright */}
+          <div className="pt-10 flex flex-col sm:flex-row items-center justify-between gap-6">
+
+            <div className="text-[9px] tracking-widest text-neutral-400 uppercase text-center sm:text-left font-bold">
+              <span>&copy; {new Date().getFullYear()} NAVRASSAA. ALL RIGHTS RESERVED. &bull; MINIMALIST PROFESSIONAL GATHERINGS.</span>
             </div>
 
           </div>
