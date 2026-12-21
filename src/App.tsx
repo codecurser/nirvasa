@@ -14,6 +14,8 @@ import {
   Compass,
   Crown,
   Heart,
+  Mail,
+  Phone,
   Sparkles,
   Utensils,
   X,
@@ -33,6 +35,17 @@ const InstagramIcon = ({ className = "w-4 h-4" }: { className?: string }) => (
     <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
     <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
     <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+  </svg>
+)
+
+const WhatsAppIcon = ({ className = "w-4 h-4" }: { className?: string }) => (
+  <svg
+    className={className}
+    viewBox="0 0 24 24"
+    fill="currentColor"
+    aria-hidden="true"
+  >
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
   </svg>
 )
 
@@ -556,8 +569,6 @@ function ServicesSection() {
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [scrollY, setScrollY] = useState(0)
-  const [formSubmitted, setFormSubmitted] = useState<boolean>(false)
-  const [isSubmitting, setIsSubmitting] = useState<boolean>(false)
   const [activeVideoModal, setActiveVideoModal] = useState<string | null>(null)
   const [selectedBlogPost, setSelectedBlogPost] = useState<BlogPost | null>(null)
 
@@ -646,43 +657,6 @@ export default function App() {
   const revealText = "NAVRASSAA EXPERIENCE"
   const characters = revealText.split("")
   const centerIndex = Math.floor(characters.length / 2)
-
-  // Handle booking form submission
-  const handleBookingSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault()
-
-    if (isSubmitting) return;
-    setIsSubmitting(true);
-
-    // Gather form data
-    const formData = new FormData(e.currentTarget);
-
-    // TODO: Get your free access key from https://web3forms.com/ and paste it below
-    formData.append("access_key", "ee632b59-f027-4701-8f38-8c529980fc16");
-
-    try {
-      const response = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        body: formData
-      });
-
-      const data = await response.json();
-
-      if (data.success) {
-        setFormSubmitted(true);
-        e.currentTarget.reset(); // Clear text inputs after success
-        setTimeout(() => {
-          setFormSubmitted(false)
-        }, 5000)
-      } else {
-        alert("Failed to submit form. Please check your access key.");
-      }
-    } catch (error) {
-      console.error("Error submitting form:", error);
-    } finally {
-      setIsSubmitting(false);
-    }
-  }
 
   const heroOpacity = Math.max(1 - scrollY / 650, 0)
   const heroScale = Math.max(1 - scrollY / 2500, 0.95)
@@ -1122,91 +1096,47 @@ export default function App() {
       </section>
 
 
-      {/* Booking Form */}
-      <section id="book" className="relative py-24 sm:py-32 bg-white z-10">
-        <div className="max-w-4xl mx-auto px-6 sm:px-10">
+      {/* Contact Consultation */}
+      <section id="book" className="relative py-20 sm:py-28 bg-neutral-50 border-t border-neutral-200 z-10">
+        <div className="max-w-3xl mx-auto px-6 sm:px-10">
 
-          <div className="text-center max-w-2xl mx-auto mb-16">
-            <span className="text-xs font-semibold tracking-[0.25em] text-neutral-400 uppercase mb-3 block">
-              BOOK CONSULTATION
-            </span>
-            <h2 className="font-outfit text-3xl sm:text-4xl font-extrabold tracking-tight text-minimal-black mb-4">
-              Schedule a call.
-            </h2>
-            <p className="text-neutral-500 text-xs sm:text-sm leading-relaxed">
-              Share your contact details and our team will reach out to discuss your event vision, scale, and requirements directly over a call.
+          <div className="bg-white border border-neutral-200 border-t-4 border-t-amber-500 px-6 py-12 sm:px-14 sm:py-16 shadow-[0_12px_40px_-12px_rgba(0,0,0,0.08)] text-center">
+
+            <div className="max-w-xl mx-auto mb-10">
+              <span className="inline-block text-[10px] font-bold tracking-[0.25em] text-amber-700 bg-amber-50 border border-amber-200 px-3.5 py-1.5 uppercase mb-5">
+                BOOK CONSULTATION
+              </span>
+              <h2 className="font-outfit text-3xl sm:text-4xl font-extrabold tracking-tight text-minimal-black mb-4">
+                Schedule a call.
+              </h2>
+              <p className="text-neutral-600 text-xs sm:text-sm leading-relaxed">
+                Connect with our team directly by phone or WhatsApp to discuss your event vision, scale, and requirements.
+              </p>
+            </div>
+
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+              <a
+                href="tel:+919368158321"
+                className="w-full sm:w-auto px-10 py-4 bg-minimal-black text-white hover:bg-amber-500 hover:text-minimal-black border border-minimal-black hover:border-amber-500 font-outfit text-xs font-black tracking-widest uppercase shadow-sm hover:-translate-y-0.5 transition-all duration-300 flex items-center justify-center gap-2"
+              >
+                <Phone className="w-4 h-4 shrink-0" />
+                CALL NOW
+              </a>
+              <a
+                href="https://wa.me/919368158321?text=Hello%20Navrassaa%20Events%2C%20I%20would%20like%20to%20enquire%20about%20a%20consultation%20for%20my%20upcoming%20event."
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full sm:w-auto px-10 py-4 bg-[#25D366]/10 text-[#128C7E] border border-[#25D366]/60 hover:bg-[#25D366] hover:border-[#25D366] hover:text-white font-outfit text-xs font-bold tracking-widest uppercase shadow-sm hover:-translate-y-0.5 transition-all duration-300 flex items-center justify-center gap-2"
+              >
+                <WhatsAppIcon className="w-4 h-4 shrink-0" />
+                CHAT ON WHATSAPP
+              </a>
+            </div>
+
+            <p className="mt-7 text-[11px] font-semibold tracking-widest text-neutral-400 uppercase">
+              +91 9368158321 &bull; 24/7 Service
             </p>
-          </div>
 
-          {/* Minimal Form */}
-          <div className="border border-neutral-200 bg-white p-8 sm:p-12 shadow-sm">
-
-            <form onSubmit={handleBookingSubmit} className="space-y-8">
-
-              {/* Text Fields */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-                <div>
-                  <label className="block text-[10px] font-bold tracking-widest text-neutral-400 uppercase mb-1.5">
-                    Your Name
-                  </label>
-                  <input
-                    type="text"
-                    name="name"
-                    required
-                    placeholder="E.g. Lord Sterling"
-                    className="w-full py-2 bg-transparent text-minimal-black text-sm border-b border-neutral-200 focus:border-minimal-black focus:outline-none transition-colors duration-300"
-                  />
-                </div>
-                <div>
-                  <label className="block text-[10px] font-bold tracking-widest text-neutral-400 uppercase mb-1.5">
-                    Your Email
-                  </label>
-                  <input
-                    type="email"
-                    name="email"
-                    required
-                    placeholder="E.g. sterling@estate.com"
-                    className="w-full py-2 bg-transparent text-minimal-black text-sm border-b border-neutral-200 focus:border-minimal-black focus:outline-none transition-colors duration-300"
-                  />
-                </div>
-                <div>
-                  <label className="block text-[10px] font-bold tracking-widest text-neutral-400 uppercase mb-1.5">
-                    Your Phone
-                  </label>
-                  <input
-                    type="tel"
-                    name="phone"
-                    required
-                    pattern="[0-9]*"
-                    inputMode="numeric"
-                    onInput={(e) => {
-                      e.currentTarget.value = e.currentTarget.value.replace(/[^0-9]/g, '')
-                    }}
-                    placeholder="E.g. 9876543210"
-                    className="w-full py-2 bg-transparent text-minimal-black text-sm border-b border-neutral-200 focus:border-minimal-black focus:outline-none transition-colors duration-300"
-                  />
-                </div>
-              </div>
-
-              {/* Submit Button */}
-              <div className="flex flex-col items-center pt-4">
-                <button
-                  type="submit"
-                  disabled={isSubmitting}
-                  className={`w-full sm:w-auto px-10 py-4 font-outfit text-xs font-black tracking-widest uppercase transition-all duration-300 flex items-center justify-center gap-2 ${isSubmitting ? 'bg-neutral-400 text-neutral-200 cursor-not-allowed' : 'bg-minimal-black text-white hover:bg-neutral-800 cursor-pointer'}`}
-                >
-                  {isSubmitting ? 'REQUESTING...' : 'REQUEST A CALL'}
-                  <Sparkles className={`w-4 h-4 text-white ${isSubmitting ? 'animate-pulse' : 'animate-spin'}`} style={{ animationDuration: '6s' }} />
-                </button>
-
-                {formSubmitted && (
-                  <div className="mt-4 text-xs tracking-widest text-minimal-black font-bold animate-pulse text-center">
-                    CONSULTATION REQUEST RECEIVED. WE WILL REACH OUT VIA NAVRASSAAEVENTS@GMAIL.COM OR CALL +91 9368158321.
-                  </div>
-                )}
-              </div>
-
-            </form>
           </div>
 
         </div>
@@ -1386,31 +1316,35 @@ export default function App() {
               <h5 className="text-[10px] font-bold tracking-widest text-minimal-black uppercase mb-4">
                 CONTACT
               </h5>
-              <div className="flex items-center gap-2 text-xs text-neutral-500 mb-3 font-semibold">
-                <Clock className="w-4 h-4 text-minimal-black" />
-                <span>24/7 Service</span>
+              <div className="space-y-2.5">
+                <div className="flex items-center gap-2 text-xs text-neutral-500 font-semibold">
+                  <Clock className="w-4 h-4 text-minimal-black shrink-0" />
+                  <span>24/7 Service</span>
+                </div>
+                <a
+                  href="mailto:navrassaaevents@gmail.com"
+                  className="flex items-center gap-2 text-xs text-neutral-600 hover:text-minimal-black transition-colors font-medium break-all"
+                >
+                  <Mail className="w-4 h-4 text-minimal-black shrink-0" />
+                  <span>navrassaaevents@gmail.com</span>
+                </a>
+                <a
+                  href="tel:9368158321"
+                  className="flex items-center gap-2 text-xs text-neutral-600 hover:text-minimal-black transition-colors font-semibold"
+                >
+                  <Phone className="w-4 h-4 text-minimal-black shrink-0" />
+                  <span>+91 9368158321</span>
+                </a>
+                <a
+                  href="https://www.instagram.com/navrassaaevents?igsi=a29tZW5obThjYTBj&utm_source=qr"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2 text-xs text-neutral-600 hover:text-minimal-black transition-colors font-semibold"
+                >
+                  <InstagramIcon className="w-4 h-4 text-minimal-black shrink-0" />
+                  <span>@navrassaaevents</span>
+                </a>
               </div>
-              <a
-                href="mailto:navrassaaevents@gmail.com"
-                className="block text-xs text-neutral-600 hover:text-minimal-black transition-colors font-medium break-all"
-              >
-                navrassaaevents@gmail.com
-              </a>
-              <a
-                href="tel:9368158321"
-                className="block text-xs text-neutral-600 hover:text-minimal-black transition-colors font-semibold mt-1"
-              >
-                +91 9368158321
-              </a>
-              <a
-                href="https://www.instagram.com/navrassaaevents?igsi=a29tZW5obThjYTBj&utm_source=qr"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-xs text-neutral-600 hover:text-minimal-black transition-colors font-semibold mt-2"
-              >
-                <InstagramIcon className="w-3.5 h-3.5 text-minimal-black" />
-                <span>@navrassaaevents</span>
-              </a>
             </div>
 
           </div>
